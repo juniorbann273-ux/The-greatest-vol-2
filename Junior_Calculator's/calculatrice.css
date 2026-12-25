@@ -1,0 +1,196 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    box-sizing: border-box;
+    font-family:  "Inter", sans-serif;
+}
+
+
+.principal{
+    background-color: #f2f2f2;
+    padding: 20px;
+    max-width: 625px;
+    margin: 0 auto;
+    border:solid 1px #ccc;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 4);
+    border-radius: 25px;
+    margin-top: 50px;
+}
+
+#result{
+    width: 100%;
+    padding: 20px;
+    font-size: 28px;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 4);
+    border-radius: 24px;
+     font-family:"JetBrains Mono", monospace;
+}
+.btn{
+   padding: 10px;
+   margin: 10px;
+   border-radius: 5px;
+   display: flex;
+   flex-direction: row;
+   gap: 5px;
+   justify-content: space-between;
+   border: solid 1px #ccc;
+   border-radius: 5px;
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 4);
+}
+button{
+    font-family: inherit;
+}
+.basic_calculator{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap:10px;
+}
+.basic_calculator  button{
+    padding: 10px;
+    font-size: 24px;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 4);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color .5s ease;
+}
+.basic_calculator  button:hover{
+    background-color: #ddd;
+}
+
+.clear{
+    background-color: #ff6666;
+    color: white;
+}
+.nombre, .point{
+    background-color: white;
+}
+.signe{
+    background-color: #0074D9;
+    color: white;
+}
+.egale{
+    background-color: #2ECC40;
+    grid-row: span 2;
+    color: white;
+}
+
+
+.extra_calculator{
+     display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap:10px;
+}
+
+.extra_calculator button{
+    padding: 10px;
+    font-size: 24px;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 4);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color .5s ease;
+}
+.extra_calculator button:hover{
+    background-color: #ddd;
+}
+
+/** boutton alternatif*/
+.extra_calculator button[data-alt]{
+    position: relative;
+    padding-top: 18px;
+    min-width: 60px;
+}
+.extra_calculator button[data-alt]::after {
+    content: attr(data-alt);
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    font-size: 12px;
+    color: #0074D9;
+}
+
+
+.spe{
+    background-color: #f3e8e8;
+}
+.fraction_2, .d_dx_1, .carre{
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+.fraction_2 span:first-child{
+    border-bottom: 1px solid;
+    padding: 2px 5px;
+}
+.fraction_2 span:last-child{
+    padding: 2px 5px;
+}
+.fraction_2 span:hover{
+    background-color: #ddd;
+}
+
+.d_dx_1 span:first-child{
+    border-bottom: 1px solid;
+    padding: 2px 5px;
+}
+.d_dx_1 span:last-child{
+    padding: 2px 5px;
+}
+
+.carre span:first-child{
+    border-bottom: 1px solid;
+    padding: 2px 5px;
+}
+.carre span:last-child{
+    padding: 2px 5px;
+}
+
+/*Affichage mobile*/
+
+/* Mobile en portrait : seulement la calculatrice de base */
+@media (max-width: 767px) and (orientation: portrait) {
+    .principal {
+        margin: 20px 10px;
+        padding: 15px;
+    }
+    .extra_calculator {
+        display: none;
+    }
+    .basic_calculator {
+        width: 100%;
+    }
+}
+
+/* Mobile en paysage : toute la calculatrice, en plus compact */
+@media (orientation: landscape) and (max-height: 500px) {
+    .principal {
+        margin: 5px auto;
+        padding: 8px;
+    }
+    #result {
+        padding: 4px 10px;
+        font-size: 18px;
+    }
+    .btn {
+        margin: 6px 0 0;
+        padding: 6px;
+        gap: 10px;
+    }
+    .basic_calculator,
+    .extra_calculator {
+        flex: 1;
+        gap: 6px;
+    }
+    .basic_calculator button,
+    .extra_calculator button {
+        padding: 4px;
+        font-size: 16px;
+    }
+}
+
+

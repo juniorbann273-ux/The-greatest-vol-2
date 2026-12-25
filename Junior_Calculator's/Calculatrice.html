@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junior's Calculator</title>
+    <link rel="stylesheet" href="calculatrice.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Monsieur+La+Doulaise&family=Playwrite+IT+Trad:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="principal">
+        <input type="text" id="result" readonly>
+        <div class="btn">
+            <div class="extra_calculator">
+                <button class="x spe" data-alt="y">x</button>
+                <button class="open_braket spe" data-alt="[">(</button>
+                <button class="close_braket spe" data-alt="]">)</button>
+                <button class="expo_2 spe" data-alt="xⁿ">x<span class="carre"></span><sup>2</sup></button>
+                <button class="racine spe">&radic;x</button>
+                <button class="fraction_1 spe">
+                    <span class="fraction_2 spe">
+                        <span>a</span>
+                        <span>b</span>
+                    </span>
+                </button>
+                <button class="fonction spe">&pi;</button>
+                <button class="d_dx spe">
+                    <span class="d_dx_1">
+                        <span>d</span>
+                        <span>dx</span>
+                    </span>
+                </button>
+                <button class="lim spe" data-alt="%">lim</button>
+                <button class="sin spe" data-alt="cos">sin</button>
+                <button class="log spe" data-alt="ln">log</button>
+                <button class="expo spe" data-alt="exp">e <span class="ep"></span><sup>x</sup></button>
+
+            </div>
+            <!--SWITCH-->   
+            <!--SWITCH END-->
+            <div class="basic_calculator">
+                <button class="clear">C</button>
+                <button class="erase "><i class="fa-solid fa-delete-left"></i></button>
+                <button class="signe">/</button>
+                <button class="signe">*</button>
+                <button class=" nombre">7</button>
+                <button class="nombre">8</button>
+                <button class="nombre">9</button>
+                <button class=" signe">-</button>
+                <button class="nombre">4</button>
+                <button class="nombre">5</button>
+                <button class="nombre">6</button>
+                <button class="signe">+</button>
+                <button class=" nombre">1</button>
+                <button class=" nombre">2</button>
+                <button class="nombre">3</button>
+                <button class="egale">=</button>
+                <button class="nombre">0</button>
+                <button class="point ">.</button>
+                <button class="rotation nombre"><i class="fa-solid fa-rotate"></i></button>
+            </div>
+        </div>
+        
+    </div>
+    <script src="calculatrice.js"></script>
+</body>
+</html>
