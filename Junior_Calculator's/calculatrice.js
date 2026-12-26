@@ -160,3 +160,6 @@ rotationButton.addEventListener("click", async () => {
         principal.classList.toggle("afficher-extra");
     }
 });
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
