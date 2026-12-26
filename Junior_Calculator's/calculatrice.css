@@ -112,6 +112,10 @@ button{
     font-size: 12px;
     color: #0074D9;
 }
+.extra_calculator button.shift.active{
+    background-color: #0074D9;
+    color: white;
+}
 
 
 .spe{
@@ -163,6 +167,27 @@ button{
     }
     .basic_calculator {
         width: 100%;
+    }
+}
+
+/*rotation ecran*/
+/* bouton caché sur ordinateur, visible sur écran tactile */
+.rotation {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .rotation {
+        display: block;
+    }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+    .principal.afficher-extra .btn {
+        flex-direction: column;
+    }
+    .principal.afficher-extra .extra_calculator {
+        display: grid;
     }
 }
 
