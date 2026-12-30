@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="amd/IMG-20260712-WA0077.jpg" />
+    <meta
+      name="description"
+      content="Portfolio de Junior BANN : dessin et développement web."
+    />
+    <link rel="stylesheet" href="junior.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Junior's Web</title>
+  </head>
+  <body>
+    <header>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="amd/Разработка сайта фотографии — Скачать бесплатные высококачественные изображения _ Magnific (ранее Freepik).jfif"
+      >
+        <source src="amd/sow_1.mp4" type="video/mp4" />
+      </video>
+      <h1 class="titre">The Greatest Volume 1</h1>
+      <!--Travail sur la slide barre-->
+      <div class="barre_navigation">
+        <i class="fa-solid fa-bars-staggered fa-2x"></i>
+      </div>
+      <aside class="navigation_pre" id="navigation_pre">
+        <div class="navigation_pre_txt">
+          <h2>Junior's World</h2>
+          <button class="close-menu" aria-label="Fermer le menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <nav class="navigatioin_1">
+          <ul>
+            <li><a href="#section_1">section 1</a></li>
+            <li><a href="#section_2">section 2</a></li>
+            <li><a href="#section_3">section 3</a></li>
+            <li><a href="#section_4">section 4</a></li>
+          </ul>
+        </nav>
+        <div class="navigation_pre_footer">
+          <p>&copy; 2026 The Greatest</p>
+        </div>
+      </aside>
+    </header>
+    <!--LE corps de ma page-->
+    <main>
+      <!--Division du main en plusieurs sections-->
+      <section class="section_1" id="section_1">
+        <!--Un titre fragmenté pour un modification au xss-->
+        <h2 class="grand-titre">
+          <span class="signature">Junior’s</span>
+          <span class="mot">Portfolio</span>
+        </h2>
+        <!-- PNG détouré (fond transparent) -->
+
+        <!--AJOUTER UNE IMAGE-->
+        <img class="detoure" src="amd/imgFond.jpg" alt="Junior BANN" />
+        <p class="accroche">
+          Portfolio interactif réalisé par Junior BANN. Mon premier projet web
+          personnel donnant un aperçu de qui je suis (surtout comment je me
+          vois) et une introduction à mon univers, Junior’s World.
+        </p>
+      </section>
+
+      <section class="section_2" id="section_2">
+        <div class="bio">
+          <h2>Qui suis-je ?</h2>
+          <p>
+            Moi c’est Junior et, si je devais me définir, je dirais que je suis
+            un créateur (<cite>Conversations avec Dieu</cite>, pour ceux qui ont
+            la ref). J’apprends, j’explore et je crée. Je fais ce qui me
+            passionne en essayant toujours d’atteindre mon potentiel le plus
+            élevé : les seules limites que j’ai sont celles que je me fixe.
+          </p>
+          <p>
+            On dit souvent qu’il est impossible de courir deux lièvres à la
+            fois. Bah moi, j’veux tout faire.
+          </p>
+          <ul class="passions">
+            <li>Dessin</li>
+            <li>Développement web</li>
+            <li>Jeux vidéo</li>
+            <li>Cinema</li>
+            <li>Pop culture</li>
+          </ul>
+        </div>
+        <figure class="portrait">
+          <!--IMAGE -->
+          <img src="amd/font.png" alt="Portrait de Junior" />
+
+          <figcaption>apprends à me connaître</figcaption>
+        </figure>
+      </section>
+      <!--             SECTION FACULTATIVE         >
+      <section class="galerie">
+        <img src="amd/dessin1.jpg" alt="Portrait réaliste" />
+        <img src="amd/dessin2.jpg" alt="Personnage manga" />
+        <img src="amd/dessin3.jpg" alt="Croquis" /
+      </section-->
+      <!--Section presentation de mon univers-->
+      <section class="section_3" id="section_3">
+        <div class="s3-intro">
+          <p>
+            Je suis du genre à vouloir faire tout ce que je trouve exceptionnel,
+            d’où mon intérêt pour l’art et l’informatique. Mais si vous me
+            demandez, je dirai plutôt la CRÉATION.
+          </p>
+        </div>
+
+        <!--Grande image, remplacer le href par mon site -->
+        <a
+          class="s3-principal"
+          href="/side_2/junior-art-web.html"
+          target="_blank"
+          rel="noopener"
+        >
+          <img src="amd/dessin.jfif" alt="Mes dessins" />
+          <span>Faire un tour</span>
+        </a>
+
+        <div class="s3-amis">
+          <h3>Mes univers</h3>
+          <!--Dans button, remplacer le href par un vrai lien-->
+          <button
+            type="button"
+            class="s3-ami"
+            data-titre="Développement web"
+            data-lien="/side_3/junior_web.html"
+            data-texte="Un jour, j’ai voulu créer une I.A. comme ChatGPT. J’ai appris les bases de Python mais, sans réel projet, je me suis vite mis à tourner en rond. Bien plus tard, je me suis dit : pourquoi pas créer des applications et des sites web ? Je viens de terminer le front-end, et ce portfolio est un peu mon examen final avant le back-end. Ensuite, je compte continuer avec le développement de jeux vidéo."
+          >
+            <img src="amd/dev. pnj" alt="" /><span>Développement web</span>
+          </button>
+          <!--Faire de meme avec ce href
+          sans oublier les image-->
+
+          <button
+            type="button"
+            class="s3-ami"
+            data-titre="Inspirations"
+            data-lien="/side_4/disco.html"
+            data-texte="Mes inspirations viennent du cinéma, des séries TV, de la musique et des différents livres que j’ai eu à lire. Cela a fortement impacté ma vision du monde ainsi que mon art."
+          >
+            <img src="amd/pop.jfif" alt="" /><span>Culture Pop</span>
+          </button>
+        </div>
+
+        <article class="s3-message" aria-live="polite">
+          <h3>Dessin</h3>
+          <p>
+            Je dessine depuis toujours sans réellement savoir pourquoi, et quand
+            je ne le fais pas, j’ai l’impression qu’il manque un truc. Mon rêve
+            d’enfance était de créer un manga à la Dragon Ball ou Naruto, et j’y
+            compte toujours. J’apprends les fondamentaux pour pouvoir un jour
+            créer mes propres univers. En parallèle, sous l’influence de ma
+            grande sœur, je me suis lancé dans le dessin réaliste, qui
+            m’effrayait à mes débuts mais que j’ai appris à aimer. Je n’ai pas
+            encore le niveau que je vise, mais je me débrouille plutôt bien.
+          </p>
+        </article>
+      </section>
+      <section class="section_4" id="section_4">
+        <h2>À suivre…</h2>
+        <p>Le prochain chapitre, on peut l’écrire ensemble. Viens me parler.</p>
+        <ul class="cases">
+          <li>
+            <a href="https://github.com/juniorbann273-ux"
+              ><i class="fa-brands fa-github" aria-hidden="true"></i
+              >GitHub<small>mon code</small></a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/junior_bann273?bqrl=ZnhkeDg3N2F5anB4"
+              ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+              >Instagram<small>mes dessins</small></a
+            >
+          </li>
+          <li>
+            <a href="tiktok.com/@junior.bizzard.ar"
+              ><i class="fa-brands fa-tiktok" aria-hidden="true"></i
+              >TikTok<small>mes vidéos</small></a
+            >
+          </li>
+          <li>
+            <a href="https://wa.me/242068710475?s=t"
+              ><i class="fa-brands fa-whatsapp" aria-hidden="true"></i
+              >WhatsApp<small>on discute</small></a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer class="pied">
+      <p class="pied-signature">Junior’s World</p>
+      <nav aria-label="Pied de page">
+        <a href="#section_1">Accueil</a>
+        <a href="#section_2">Qui suis-je</a>
+        <a href="#section_3">Créations</a>
+        <a href="#section_4">Contact</a>
+      </nav>
+      <p>&copy; 2026 Junior BANN, The Greatest Volume 1</p>
+    </footer>
+    <script src="Junior.js"></script>
+  </body>
+</html>
