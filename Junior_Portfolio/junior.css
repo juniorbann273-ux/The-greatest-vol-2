@@ -478,6 +478,27 @@ header h1 {
   z-index: 2;
 }
 
+/*             ADAPTER L' IMAGE AU MIEUX         
+.section_1 {
+  min-height: 100vh;
+}
+.section_1 .detoure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;  remplit tout, en rognant les bords 
+  object-position: top center;  garde le visage visible 
+  z-index: 0;
+}
+.section_1 .grand-titre,
+.section_1 .accroche {
+  position: relative;
+  z-index: 1;  le texte reste devant 
+} */
+
 /*pour l'ecran mobile*/
 @media (max-width: 760px) {
   .section_2 {
@@ -495,5 +516,104 @@ header h1 {
   .barre_navigation {
     top: 16px;
     left: 16px;
+  }
+}
+
+/*     Effect de transition       */
+
+main {
+  overflow-x: clip;
+}
+.cache {
+  opacity: 0;
+}
+
+/* 1 : le titre du chapitre qui claque */
+.impact {
+  animation: impact 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+@keyframes impact {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+
+/* 2 : deux pages qui se rejoignent */
+.gauche {
+  animation: gauche 0.6s ease-out backwards;
+}
+.droite {
+  animation: droite 0.6s ease-out backwards;
+}
+@keyframes gauche {
+  from {
+    opacity: 0;
+    translate: -80px 0;
+  }
+}
+@keyframes droite {
+  from {
+    opacity: 0;
+    translate: 80px 0;
+    rotate: 6deg;
+  }
+}
+
+/* 3 : des bulles de post qui apparaissent */
+.bulle {
+  animation: bulle 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes bulle {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* galerie : les cases se dessinent de gauche à droite */
+.encre {
+  animation: encre 0.7s ease-in-out backwards;
+}
+@keyframes encre {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* 4 : des coups de tampon */
+.tampon {
+  animation: tampon 0.5s ease-in backwards;
+}
+@keyframes tampon {
+  from {
+    opacity: 0;
+    scale: 2;
+    rotate: -15deg;
+  }
+}
+
+/* footer : montée discrète */
+.monte {
+  animation: monte 0.8s ease-out backwards;
+}
+@keyframes monte {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+
+/* à la remontée : un simple fondu avec un léger glissement */
+.leger {
+  animation: leger 0.5s ease-out backwards;
+}
+@keyframes leger {
+  from {
+    opacity: 0;
+    translate: 0 -20px;
   }
 }

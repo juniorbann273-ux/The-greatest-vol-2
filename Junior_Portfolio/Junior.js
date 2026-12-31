@@ -69,3 +69,50 @@ document.querySelectorAll(".s3-ami").forEach((bouton) => {
     });
   });
 });
+
+//            Effect de transition
+
+// [sélecteur, animation]
+const effets = [
+  [".section_1 .grand-titre, .section_1 .accroche", "impact"],
+  [".section_2 .bio > *", "gauche"],
+  [".section_2 .portrait", "droite"],
+  [".section_3 > *", "bulle"],
+  [".galerie h2, .planche figure", "encre"],
+  [".section_4 h2, .section_4 > p, .cases li", "tampon"],
+  [".pied > *", "monte"],
+];
+
+const sansAnimation = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!sansAnimation) {
+  const observateur = new IntersectionObserver((entrees) => {
+  let rang = 0;
+  entrees.forEach((entree) => {
+    const el = entree.target;
+
+    // complètement sorti de l'écran : on le prépare pour son retour
+    if (!entree.isIntersecting) {
+      el.classList.remove(el.dataset.effet, "leger");
+      el.classList.add("cache");
+      return;
+    }
+
+    if (!el.classList.contains("cache") || entree.intersectionRatio < 0.15) return;
+
+    // haut de l'élément au-dessus de l'écran : on remonte
+    const monte = entree.boundingClientRect.top < 0;
+    el.style.animationDelay = monte ? "0s" : `${rang++ * 0.12}s`;
+    el.classList.remove("cache");
+    el.classList.add(monte ? "leger" : el.dataset.effet);
+  });
+}, { threshold: [0, 0.15] });
+
+  effets.forEach(([selecteur, effet]) => {
+    document.querySelectorAll(selecteur).forEach((el) => {
+      el.dataset.effet = effet;
+      el.classList.add("cache");
+      observateur.observe(el);
+    });
+  });
+}
