@@ -1,9 +1,33 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Art Web</title>
-  </head>
-  <body></body>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art Web</title>
+  <link rel="stylesheet" href="junior-art-web.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+  <header>
+    <div class="header-fond" aria-hidden="true"></div>
+    <div class="ma-barre-navigation">
+      <nav class="navigation-principal">
+        <ul>
+          <!--Retour à la page d'origine-->
+          <li><a href="/Junior_Portfolio/Junior.html" data-bruit="ZOOM!">Home</a></li>
+          <!--Navigation vers les sections-->
+          <li><a href="#section-1" data-bruit="POW!">Section 1</a></li>
+          <li><a href="#section-2" data-bruit="BAM!">Section 2</a></li>
+          <li><a href="#section-3" data-bruit="WHAM!">Section 3</a></li>
+          <li><button type="button" class="bouton-theme" aria-label="Thème sombre" aria-pressed="false"><i class="fa-solid fa-power-off"></i></button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header-content">
+      <h1>Moi c'est Junior<br>et oui je dessine</h1>
+      <h3>Prêt pour une visite de mon univers artistique ?</h3>
+    </div>
+  </header>
+  <script src="junior-art-web.js"></script>
+</body>
 </html>

@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@200..700&family=Poppins:wght@400;600;800&display=swap");
+
+:root {
+  --titre-principal: "Bangers", cursive;
+  --titre-secondaire: "Oswald", sans-serif;
+  --texte-principal: "Poppins", sans-serif;
+  --comics-yellow: #f8d448;
+  --comics-red: #ef4136;
+  --comics-blue: #2878d0;
+  --comics-bg: #fff4d6;
+  --comics-surface: #ffffff;
+  --comics-text: #171717;
+  --comics-border: #171717;
+  --comics-shadow: 5px 5px 0 #171717;
+}
+/* Mode sombre : version "manga de nuit" */
+[data-theme="dark"] {
+  --comics-yellow: #b99cff;
+  --comics-red: #ff4f9a;
+  --comics-blue: #35d6e8;
+  --comics-bg: #14111f;
+  --comics-surface: #241f38;
+  --comics-text: #f6f1ff;
+  --comics-border: #050409;
+  --comics-shadow: 5px 5px 0 #050409;
+}
+* { box-sizing: border-box; }
+html {
+     scroll-behavior: smooth; }
+body {
+     margin: 0;
+     background: var(--comics-bg);
+      color: var(--comics-text);
+       font-family: var(--texte-principal);
+     }
+header {
+     position: relative; 
+    isolation: isolate;
+     min-height: 100vh;
+      display: flex; 
+      flex-direction: column;
+       overflow: hidden;
+     }
+
+/* ===== Image d'arrière-plan : mettez votre dessin ici ===== */
+.header-fond {
+  position: absolute;
+  inset: -20px;
+  z-index: -2;
+  /*Placer une image ici*/
+  background: url("images/fond-art.jpg") center / cover no-repeat,
+    repeating-conic-gradient(from 0deg at 75% 55%, var(--comics-bg) 0 6deg, var(--comics-yellow) 6deg 9deg);
+  filter: blur(2px);
+  transition: filter 0.5s, transform 0.5s;
+}
+/* Flou plus fort quand le curseur est sur le titre */
+header:has(h1:hover) .header-fond { 
+    filter: blur(9px);
+     transform: scale(1.05);
+     }
+/* Trame de points façon manga */
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(var(--comics-text) 1.3px, transparent 1.8px) 0 0 / 12px 12px;
+  opacity: 0.18;
+  mask-image: linear-gradient(110deg, #000, transparent 65%);
+}
+
+/* ===== Navigation ===== */
+.ma-barre-navigation {
+     max-width: 100%;
+      margin: 20px auto 0;
+       padding: 0 10px; 
+       animation: tombe 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.navigation-principal {
+  padding: 10px 20px;
+  background: var(--comics-surface);
+  border: 4px solid var(--comics-border);
+  border-radius: 50px;
+  box-shadow: var(--comics-shadow);
+}
+nav ul {
+     display: flex;
+     
+     flex-wrap: wrap;
+      justify-content: center;
+       align-items: center;
+        gap: clamp(4px, 2vw, 22px);
+         list-style: none;
+          margin: 0;
+           padding: 0;
+         }
+nav a {
+  position: relative;
+  display: block;
+  padding: 8px 18px;
+  color: var(--comics-text);
+  text-decoration: none;
+  font-weight: 600;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  transition: transform 0.25s cubic-bezier(0.3, 2, 0.5, 1), background 0.2s;
+}
+nav a:hover, nav a:focus-visible {
+  color: #171717;
+  background: var(--comics-yellow);
+  border-color: var(--comics-border);
+  box-shadow: 4px 4px 0 var(--comics-red);
+  transform: rotate(-4deg) scale(1.12);
+}
+/* Onomatopée qui jaillit sous le lien */
+nav a::after {
+  content: attr(data-bruit);
+  position: absolute;
+  top: 100%;
+  left: 55%;
+  z-index: 3;
+  font: 1.7rem var(--titre-principal);
+  color: var(--comics-red);
+  -webkit-text-stroke: 5px var(--comics-border);
+  paint-order: stroke fill;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0) rotate(-30deg);
+  transition: 0.3s cubic-bezier(0.3, 2, 0.5, 1);
+}
+nav a:hover::after, nav a:focus-visible::after { opacity: 1; transform: scale(1) rotate(12deg); }
+
+.bouton-theme {
+  width: 50px;
+  height: 50px;
+  font-size: 1.3rem;
+  color: #fff;
+  background: var(--comics-red);
+  border: 4px solid var(--comics-border);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--comics-border);
+  cursor: pointer;
+  transition: transform 0.4s, background 0.3s;
+}
+.bouton-theme:hover { transform: rotate(180deg) scale(1.15); background: var(--comics-blue); }
+.bouton-theme:active { transform: scale(0.85); box-shadow: none; }
+.bouton-theme:focus-visible { outline: 4px solid var(--comics-blue); outline-offset: 4px; }
+
+/* ===== Textes ===== */
+.header-content {
+     margin: auto 8%;
+      max-width: 850px; }
+.header-content h1 {
+  margin: 0;
+  font: 400 clamp(3.2rem, 8vw, 7rem) / 1.1 var(--titre-principal);
+  letter-spacing: 3px;
+  color: var(--comics-yellow);
+  -webkit-text-stroke: 10px var(--comics-border);
+  paint-order: stroke fill;
+  filter: drop-shadow(7px 7px 0 var(--comics-red));
+  transform: rotate(-3deg);
+}
+.mot { display: inline-block; white-space: nowrap; }
+.lettre { display: inline-block; animation: pop 0.6s cubic-bezier(0.3, 2, 0.5, 1) both; animation-delay: calc(var(--i) * 45ms); }
+.lettre:hover { animation: gigote 0.5s; color: var(--comics-blue); }
+
+/* Sous-titre dans une bulle de BD */
+.header-content h3 {
+  position: relative;
+  display: inline-block;
+  margin: 45px 0 0;
+  padding: 18px 28px;
+  font: 600 clamp(1rem, 2vw, 1.4rem) var(--titre-secondaire);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--comics-surface);
+  border: 4px solid var(--comics-border);
+  border-radius: 40px;
+  box-shadow: var(--comics-shadow);
+  animation: pop 0.6s 1.4s both, flotte 3s 2s ease-in-out infinite;
+}
+.header-content h3::before {
+  content: "";
+  position: absolute;
+  left: 40px;
+  bottom: 100%;
+  width: 24px;
+  height: 24px;
+  background: var(--comics-surface);
+  border: solid var(--comics-border);
+  border-width: 4px 0 0 4px;
+  transform: translateY(14px) rotate(45deg);
+}
+
+@keyframes pop { from { opacity: 0; transform: translateY(-60px) scale(2) rotate(25deg); } }
+@keyframes tombe { from { opacity: 0; transform: translateY(-120px); } }
+@keyframes flotte { 50% { translate: 0 -8px; } }
+@keyframes gigote {
+  25% { transform: rotate(-18deg) scale(1.25); }
+  50% { transform: rotate(14deg) scale(0.9, 1.2); }
+  75% { transform: rotate(-8deg); }
+}
+@media (max-width: 600px) { .navigation-principal { border-radius: 24px; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
