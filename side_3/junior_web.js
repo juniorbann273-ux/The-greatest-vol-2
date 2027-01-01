@@ -1,4 +1,4 @@
-console.log('JS chargé');
+
 
 //navigation principale
 const nav = document.querySelector('.navigation-principal');
@@ -155,5 +155,69 @@ afficher();
     const bloc = document.createElement('span');
     bloc.style.height = 70 + Math.round(Math.sin(i * 0.7) * 2) * 22 + 'px';
     paysage.append(bloc);
+  }
+}
+
+// ===== TRANSITIONS AU DÉFILEMENT =====
+{
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Barre de progression en blocs, en haut de l'écran
+  const barre = document.createElement('div');
+  barre.className = 'progression';
+  document.body.append(barre);
+
+  let ancienY = window.scrollY;
+  let sens = 1; // 1 : on descend, -1 : on remonte
+  function suivre() {
+    const y = window.scrollY;
+    if (y !== ancienY) sens = y > ancienY ? 1 : -1;
+    ancienY = y;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    barre.style.scale = `${max > 0 ? y / max : 0} 1`;
+  }
+  window.addEventListener('scroll', suivre, { passive: true });
+  suivre();
+
+  // Chaque famille d'éléments a son effet : s = sens, i = rang dans le groupe
+  const effets = [
+    ['.header-containt > *', s => ({ opacity: 0, translate: `0 ${s * 50}px`, filter: 'blur(10px)' })],
+    ['.intro > *', () => ({ opacity: 0, translate: '-80px 0' })],
+    ['.scene, .carrousel .commandes', s => ({ opacity: 0, translate: `0 ${s * 60}px`, scale: '0.8' })],
+    ['.monde', s => ({ opacity: 0, translate: `0 ${s * -120}px`, rotate: `${s * -25}deg`, scale: '0.5' })],
+    ['.mot-geant', s => ({ opacity: 0, translate: `${s * 250}px 0` })],
+    ['.savoirs > *', () => ({ opacity: 0, translate: '80px 0' })],
+    ['.sources li', s => ({ opacity: 0, transform: `perspective(600px) rotateX(${s * -90}deg)` })],
+    ['.section_3 > h2, .pied > h2', s => ({ clipPath: s > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)', translate: `0 ${s * 30}px` })],
+    ['.section_3 > p', s => ({ opacity: 0, translate: `0 ${s * 40}px` })],
+    ['.escalier button', s => ({ opacity: 0, translate: `0 ${s * -140}px` })],
+    ['.bouton-art, .pied .haut, .pied > p', () => ({ opacity: 0, scale: '0.4' })],
+    ['.paysage span', () => ({ translate: '0 160px' })]
+  ];
+
+  if (!calme) {
+    effets.forEach(([selecteur, depart]) => {
+      const elements = [...document.querySelectorAll(selecteur)];
+      const observateur = new IntersectionObserver(entrees => {
+        entrees.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) {
+            // Sorti de l'écran : l'effet pourra se rejouer
+            if (!target.getAnimations().some(a => a.id === 'entree')) delete target.dataset.vu;
+            return;
+          }
+          if (target.dataset.vu) return;
+          target.dataset.vu = '1';
+          const i = elements.indexOf(target);
+          target.animate([{ ...depart(sens, i), offset: 0 }], {
+            id: 'entree',
+            duration: 850,
+            delay: (i % 12) * 70,
+            easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.15)',
+            fill: 'backwards'
+          });
+        });
+      });
+      elements.forEach(el => observateur.observe(el));
+    });
   }
 }

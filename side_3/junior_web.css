@@ -599,7 +599,21 @@ nav a {
 .paysage span:hover {
   translate: 0 -20px;
 }
-
+/* ===== Barre de progression ===== */
+.progression {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  height: 8px;
+  transform-origin: left;
+  scale: 0 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #68a63f 0 18px, #356e30 18px 22px);
+}
+/* Évite le défilement horizontal pendant les effets latéraux */
+main { overflow-x: clip; }
 @media (max-width: 900px) {
   .section_1 {
     grid-template-columns: minmax(0, 1fr);
